@@ -5,9 +5,10 @@ const newTaskSubmitButton = document.getElementById("submit-btn");
 const tasksDisplay = document.getElementById("list");
 const dialog = document.querySelector("dialog");
 const closeButton = document.getElementById("closeDialog");
-const dialogTaskTitle = document.getElementById("dialogTaskTitle")
-const dialogCategory = document.getElementById("dialogCategory")
-const dialogDescription = document.getElementById("dialogDescription")
+const dialogTaskTitle = document.getElementById("dialogTaskTitle");
+const dialogCategory = document.getElementById("dialogCategory");
+const dialogDescription = document.getElementById("dialogDescription");
+const categoryFilter = document.getElementById("filter");
 
 let tasksArray = [];
 let nextId = 1;
@@ -52,6 +53,18 @@ function deleteTask(tasksObjectId) {
     console.log(tasksArray);
     loadNewTask();
   }
+}
+
+function filterCategory(tasksObjectCategory) {
+  tasksDisplay.innerHTML = "";
+  let filteredTasks = tasksArray;
+  if (tasksObjectCategory !== "Toutes catégories") {
+    filteredTasks = tasksArray.filter(
+      (t) => (t.category === tasksObjectCategory)
+    );
+  }
+  filteredTasks.forEach((task) => displayNewTask(task));
+ 
 }
 
 function editTask(tasksObjectId) {
@@ -109,9 +122,9 @@ function showTaskDescription(taskObjectId) {
   const task = tasksArray.find((t) => t.id === taskObjectId);
   if (!task) return;
   dialog.showModal();
-  dialogTaskTitle.textContent=task.title
-  dialogCategory.textContent=task.category
-  dialogDescription.textContent=task.description
+  dialogTaskTitle.textContent = task.title;
+  dialogCategory.textContent = task.category;
+  dialogDescription.textContent = task.description;
   closeButton.addEventListener("click", () => {
     dialog.close();
   });
@@ -131,3 +144,6 @@ newTaskSubmitButton.addEventListener("click", function (e) {
   addNewTask();
 });
 loadNewTask();
+categoryFilter.addEventListener("change", function () {
+  filterCategory(this.value);
+});
