@@ -50,21 +50,21 @@ function deleteTask(tasksObjectId) {
   if (confirm("Voulez-vous vraiment supprimer cette tâche")) {
     tasksArray = tasksArray.filter((task) => task.id != tasksObjectId);
     saveNewTask();
-    console.log(tasksArray);
     loadNewTask();
   }
 }
 
 function filterCategory(tasksObjectCategory) {
-  tasksDisplay.innerHTML = "";
+  tasksDisplay.textContent = "";
   let filteredTasks = tasksArray;
   if (tasksObjectCategory !== "Toutes catégories") {
     filteredTasks = tasksArray.filter(
-      (t) => (t.category === tasksObjectCategory)
+      (t) => t.category === tasksObjectCategory
     );
   }
+  console.log(tasksArray);
+
   filteredTasks.forEach((task) => displayNewTask(task));
- 
 }
 
 function editTask(tasksObjectId) {
