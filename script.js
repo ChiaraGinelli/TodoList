@@ -3,6 +3,11 @@ const newTaskCategoryInput = document.getElementById("category");
 const newTaskDescriptionInput = document.getElementById("description");
 const newTaskSubmitButton = document.getElementById("submit-btn");
 const tasksDisplay = document.getElementById("list");
+const dialog = document.querySelector("dialog");
+const closeButton = document.getElementById("closeDialog");
+const dialogTaskTitle = document.getElementById("dialogTaskTitle")
+const dialogCategory = document.getElementById("dialogCategory")
+const dialogDescription = document.getElementById("dialogDescription")
 
 let tasksArray = [];
 let nextId = 1;
@@ -14,7 +19,6 @@ function addNewTask() {
   const newTaskDescription = newTaskDescriptionInput.value;
   const newTaskCategory = newTaskCategoryInput.value;
   if (editingTaskId) {
-    // 🔧 Mode modification
     const task = tasksArray.find((t) => t.id === editingTaskId);
     if (task) {
       task.title = newTaskTitle;
@@ -22,7 +26,7 @@ function addNewTask() {
       task.description = newTaskDescription;
     }
     editingTaskId = null;
-    newTaskSubmitButton.textContent = "Ajouter"; // retour au mode ajout
+    newTaskSubmitButton.textContent = "Ajouter";
   } else {
     const tasksObject = {
       id: nextId,
@@ -104,7 +108,13 @@ function loadNewTask() {
 function showTaskDescription(taskObjectId) {
   const task = tasksArray.find((t) => t.id === taskObjectId);
   if (!task) return;
-  alert("Description : " + task.description);
+  dialog.showModal();
+  dialogTaskTitle.textContent=task.title
+  dialogCategory.textContent=task.category
+  dialogDescription.textContent=task.description
+  closeButton.addEventListener("click", () => {
+    dialog.close();
+  });
 }
 
 function escapeHTML(str) {
