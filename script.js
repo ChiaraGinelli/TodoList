@@ -6,23 +6,36 @@ const tasksDisplay = document.getElementById("list");
 
 let tasksArray = [];
 let nextId = 1;
+let editingTaskId = null;
 
 function addNewTask() {
   const newTaskTitle = newTaskTitleInput.value.trim();
   if (newTaskTitle === "") return;
   const newTaskDescription = newTaskDescriptionInput.value;
   const newTaskCategory = newTaskCategoryInput.value;
-  const tasksObject = {
-    id: nextId,
-    title: newTaskTitle,
-    category: newTaskCategory,
-    description: newTaskDescription,
-    date: new Date().toLocaleString("fr-FR"),
-  };
-  tasksArray.push(tasksObject);
-  nextId++;
+  if (editingTaskId) {
+    // 🔧 Mode modification
+    const task = tasksArray.find((t) => t.id === editingTaskId);
+    if (task) {
+      task.title = newTaskTitle;
+      task.category = newTaskCategory;
+      task.description = newTaskDescription;
+    }
+    editingTaskId = null;
+    newTaskSubmitButton.textContent = "Ajouter"; // retour au mode ajout
+  } else {
+    const tasksObject = {
+      id: nextId,
+      title: newTaskTitle,
+      category: newTaskCategory,
+      description: newTaskDescription,
+      date: new Date().toLocaleString("fr-FR"),
+    };
+    tasksArray.push(tasksObject);
+    nextId++;
+  }
   saveNewTask();
-  displayNewTask(tasksObject);
+  loadNewTask();
   newTaskTitleInput.value = "";
   newTaskCategoryInput.value = "Général";
   newTaskDescriptionInput.value = "";
@@ -37,7 +50,7 @@ function deleteTask(tasksObjectId) {
   }
 }
 
-function modifyTask(tasksObjectId) {
+function editTask(tasksObjectId) {
   const task = tasksArray.find((t) => t.id === tasksObjectId);
   if (!task) return;
   newTaskTitleInput.value = task.title;
@@ -45,7 +58,6 @@ function modifyTask(tasksObjectId) {
   newTaskDescriptionInput.value = task.description;
   editingTaskId = task.id;
   newTaskSubmitButton.textContent = "Mettre à jour";
-  newTaskSubmitButton.disabled = false;
 }
 
 function displayNewTask(tasksObject) {
@@ -60,7 +72,7 @@ function displayNewTask(tasksObject) {
           <button class="btn-secondary" data-act="show" onclick="showTaskDescription(${
             tasksObject.id
           })">Afficher</button>
-          <button class="btn-warning" data-act="edit" onclick="modifyTask(${
+          <button class="btn-warning" data-act="edit" onclick="editTask(${
             tasksObject.id
           })">Modifier</button>
           <button class="btn-danger " data-act="del" onclick="deleteTask(${
